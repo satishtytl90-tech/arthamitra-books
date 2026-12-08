@@ -611,3 +611,70 @@ p {
     font-size: 24px;
   }
 }
+
+/* BOOK DETAILS PAGE */
+
+.page-hero {
+  background: linear-gradient(120deg, #fff7e9, #f1d8b9);
+  padding: 55px 0;
+  text-align: center;
+}
+
+.page-hero h1 {
+  color: var(--maroon);
+  font-size: 42px;
+}
+
+.page-hero p {
+  font-size: 17px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 35px;
+  align-items: stretch;
+  background: white;
+  border: 1px solid #ead9c7;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px #00000010;
+}
+
+.detail-cover {
+  min-height: 430px;
+}
+
+.detail-cover .cover-card {
+  margin: auto;
+}
+
+.price-large {
+  font-size: 38px;
+  color: var(--maroon);
+  font-weight: 700;
+  margin: 20px 0;
+}
+
+.notice {
+  background: #fff7e9;
+  border-left: 4px solid var(--gold);
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-cover {
+    min-height: 350px;
+  }
+
+  .page-hero h1 {
+    font-size: 32px;
+  }
+}
