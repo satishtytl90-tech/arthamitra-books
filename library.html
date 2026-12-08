@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ई-पुस्तक संग्रह | Arthamitra Books</title>
+<meta name="description" content="Arthamitra Books मधील मराठी डिजिटल ई-पुस्तके शोधा.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="site-header"><div class="container nav-wrap">
+<a class="brand" href="index.html"><span class="brand-mark">अ</span><span>ARTHAMITRA <small>BOOKS</small></span></a>
+<button class="menu-toggle" aria-label="मेन्यू उघडा">☰</button>
+<nav class="nav-links"><a href="index.html">मुख्यपृष्ठ</a><a class="active" href="library.html">ई-पुस्तक संग्रह</a><a href="about.html">आमच्याविषयी</a><a href="contact.html">संपर्क</a></nav></div></header>
+<main>
+<section class="page-hero"><div class="container"><span class="eyebrow">DIGITAL LIBRARY</span><h1>ई-पुस्तक संग्रह</h1><p>तुमच्या आवडीचे मराठी डिजिटल पुस्तक शोधा.</p></div></section>
+<section class="section"><div class="container">
+<div class="catalogue-tools">
+<label class="search-box"><span>⌕</span><input id="book-search" type="search" placeholder="पुस्तकाचे नाव किंवा विषय शोधा..." aria-label="पुस्तक शोधा"></label>
+<select id="category-filter" aria-label="विभाग निवडा"><option value="all">सर्व विभाग</option><option value="women">महिला स्वावलंबन</option><option value="business">व्यवसाय व उद्योजकता</option></select>
+<select id="format-filter" aria-label="स्वरूप निवडा"><option value="all">सर्व स्वरूप</option><option value="pdf">PDF</option></select>
+</div>
+<div class="catalogue-meta"><strong id="result-count">१ पुस्तक उपलब्ध</strong><span>नवीन पुस्तके वेळोवेळी जोडली जातील</span></div>
+<div class="catalogue-grid" id="book-grid">
+<article class="catalogue-card" data-title="गृहिणी ते स्वावलंबी" data-category="women business" data-format="pdf">
+<a class="catalogue-cover" href="book.html"><div class="mini-cover"><small>ARTHAMITRA BOOKS</small><b>गृहिणी ते<br>स्वावलंबी</b><span>घरबसल्या व्यवसाय आणि आर्थिक स्वातंत्र्य</span></div></a>
+<div class="catalogue-card-body"><span class="pill">महिला स्वावलंबन</span><h2><a href="book.html">गृहिणी ते स्वावलंबी</a></h2><p>घरबसल्या व्यवसाय, नियोजन आणि आर्थिक स्वातंत्र्याविषयी मराठी मार्गदर्शक.</p><div class="catalogue-card-bottom"><strong>₹149</strong><a href="book.html">तपशील पहा →</a></div></div>
+</article>
+</div>
+<div id="no-results" class="notice" hidden>या शोधासाठी पुस्तक सापडले नाही. दुसरा शब्द किंवा विभाग निवडा.</div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-light" href="index.html"><span class="brand-mark">अ</span><span>ARTHAMITRA <small>BOOKS</small></span></a><p>ज्ञानातून स्वावलंबनाकडे.</p></div><div><strong>जलद दुवे</strong><a href="index.html">मुख्यपृष्ठ</a><a href="about.html">आमच्याविषयी</a><a href="contact.html">संपर्क</a></div><div><strong>धोरणे</strong><a href="privacy.html">गोपनीयता धोरण</a><a href="terms.html">अटी व शर्ती</a><a href="refund.html">परतावा धोरण</a></div></div><div class="container copyright">© <span id="year"></span> Arthamitra Books.</div></footer>
+<script src="assets/site.js"></script>
+<script>
+const search=document.getElementById('book-search'), cat=document.getElementById('category-filter'), fmt=document.getElementById('format-filter');
+const cards=[...document.querySelectorAll('.catalogue-card')], count=document.getElementById('result-count'), empty=document.getElementById('no-results');
+function filterBooks(){const q=search.value.trim().toLocaleLowerCase('mr');let shown=0;cards.forEach(card=>{const matchText=(card.dataset.title+' '+card.textContent).toLocaleLowerCase('mr').includes(q);const matchCat=cat.value==='all'||card.dataset.category.split(' ').includes(cat.value);const matchFmt=fmt.value==='all'||card.dataset.format===fmt.value;const show=matchText&&matchCat&&matchFmt;card.hidden=!show;if(show)shown++;});count.textContent=shown+' पुस्तक उपलब्ध';empty.hidden=shown!==0;}
+[search,cat,fmt].forEach(el=>el.addEventListener('input',filterBooks));
+</script></body></html>
