@@ -1,27 +1,37 @@
 
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://satishtytl90-tech.github.io/arthamitra-books/</loc>
-  </url>
-  <url>
-    <loc>https://satishtytl90-tech.github.io/arthamitra-books/book.html</loc>
-  </url>
-  <url>
-    <loc>https://satishtytl90-tech.github.io/arthamitra-books/library.html</loc>
-  </url>
-  <url>
-    <loc>https://satishtytl90-tech.github.io/arthamitra-books/about.html</loc>
-  </url>
-  <url>
-    <loc>https://satishtytl90-tech.github.io/arthamitra-books/contact.html</loc>
-  </url>
-  <url>
-    <loc>https://satishtytl90-tech.github.io/arthamitra-books/privacy.html</loc>
-  </url>
-  <url>
-    <loc>https://satishtytl90-tech.github.io/arthamitra-books/terms.html</loc>
-  </url>
-  <url>
-    <loc>https://satishtytl90-tech.github.io/arthamitra-books/refund.html</loc>
-  </url>
+
+    <url>
+        <loc>https://satishtytl90-tech.github.io/arthamitra-books/</loc>
+    </url>
+
+    <url>
+        <loc>https://satishtytl90-tech.github.io/arthamitra-books/book.html</loc>
+    </url>
+
+    <url>
+        <loc>https://satishtytl90-tech.github.io/arthamitra-books/library.html</loc>
+    </url>
+
+    <url>
+        <loc>https://satishtytl90-tech.github.io/arthamitra-books/about.html</loc>
+    </url>
+
+    <url>
+        <loc>https://satishtyt90-tech.github.io/arthamitra-books/contact.html</loc>
+    </url>
+
+    <url>
+        <loc>https://satishtytl90-tech.github.io/arthamitra-books/privacy.html</loc>
+    </url>
+
+    <url>
+        <loc>https://satishtytl90-tech.github.io/arthamitra-books/terms.html</loc>
+    </url>
+
+    <url>
+        <loc>https://satishtytl90-tech.github.io/arthamitra-books/refund.html</loc>
+    </url>
+
 </urlset>
