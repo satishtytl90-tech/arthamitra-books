@@ -778,3 +778,83 @@ button:disabled,.btn[aria-disabled="true"]{cursor:not-allowed;opacity:.72}
 .policy-contact a{color:#780b2c;font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
 .policy-note{font-size:13px;color:#766a64;background:#f8f3ed;padding:14px 16px;border-radius:8px;margin-top:22px}
 @media(max-width:700px){.policy-card{padding:18px 16px}.policy-card h2{font-size:18px}.policy-intro{padding:17px}}
+
+
+/* ARTHAMITRA DESIGN SYSTEM — unified page styling */
+:root{
+  --maroon:#780b2c;
+  --maroon-deep:#4f071f;
+  --gold:#d99b35;
+  --gold-soft:#f7e8d4;
+  --cream:#fff8ed;
+  --paper:#fffdf9;
+  --ink:#2d2022;
+  --muted:#766a64;
+  --line:#ead9c7;
+  --surface:#ffffff;
+  --radius-card:16px;
+  --shadow-card:0 8px 24px rgba(75,27,32,.08);
+}
+body{background:var(--paper);color:var(--ink)}
+.site-header{position:relative;z-index:20;background:rgba(255,248,237,.98);border-bottom:1px solid var(--line)}
+.brand{letter-spacing:.2px}
+.nav-links a{font-weight:600;transition:background .18s ease,color .18s ease}
+.nav-links a.active{background:var(--maroon);color:#fff}
+.page-hero{background:linear-gradient(120deg,#fff7e9 0%,#f1d8b9 100%);border-bottom:1px solid #f0e1cf}
+.page-hero h1{margin:4px 0 8px;color:var(--maroon);font-size:clamp(30px,4vw,42px)}
+.page-hero p{max-width:720px;margin:0 auto;color:#59484a}
+.section-heading h2,.about-section h2{color:var(--maroon)}
+.featured-book,.detail-grid,.about-intro,.about-panel,.about-card,.about-book,.about-step,.contact-card,.policy-card,.catalogue-card{
+  border-color:var(--line);border-radius:var(--radius-card);box-shadow:var(--shadow-card)
+}
+.featured-book,.detail-grid{background:var(--surface)}
+.feature-card,.about-card,.about-book,.about-step{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 18px rgba(75,27,32,.06)}
+.feature-card h3,.about-card h2,.about-book h3{color:var(--maroon)}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn-primary{background:var(--maroon);color:#fff}
+.btn-primary:hover{background:var(--maroon-deep)}
+.btn-gold{background:var(--gold);color:#35131c}
+.btn-outline{background:transparent}
+.btn[aria-disabled="true"]{pointer-events:none}
+.site-footer{background:#310719;color:#fff}
+.site-footer a:not(.brand){width:fit-content}
+.site-footer .brand-mark{background:var(--gold);color:#35131c}
+.policy-wrap{max-width:860px}
+.policy-intro{border-radius:14px}
+.policy-card{margin-bottom:16px}
+.policy-card h2{line-height:1.45}
+.contact-card{padding:clamp(20px,3vw,30px);background:#fff}
+.social-links{align-items:center}
+.catalogue-tools .search-box{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fff;flex:1 1 280px}
+.catalogue-tools .search-box input{width:100%;border:0;outline:0;background:transparent;font:inherit}
+.catalogue-tools select{min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;color:var(--ink)}
+.catalogue-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+.catalogue-card{min-width:0!important;width:100%;height:100%;overflow:hidden;display:flex!important;flex-direction:column!important;background:#fff}
+.catalogue-cover{width:100%;min-height:250px;display:flex!important;align-items:center!important;justify-content:center!important;padding:18px!important;background:#fffaf2;overflow:hidden}
+.catalogue-cover img{width:auto!important;max-width:min(100%,230px)!important;height:auto!important;max-height:320px;object-fit:contain;margin:auto!important}
+.catalogue-card-body{display:flex!important;flex-direction:column!important;flex:1!important;min-width:0;padding:20px!important}
+.catalogue-card-body h2{color:var(--maroon);font-family:"Noto Serif Devanagari",serif}
+.catalogue-card-bottom{margin-top:auto!important;padding-top:16px!important;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.catalogue-card .btn{max-width:100%}
+.about-intro,.about-panel{background:#fff8ed;border:1px solid var(--line);padding:clamp(20px,3vw,32px)}
+.about-mark{background:var(--maroon);color:#fff;border-radius:50%}
+.about-cta{background:var(--maroon);color:#fff;border-radius:16px;padding:28px}
+.about-cta h2,.about-cta p{color:#fff}
+img{height:auto}
+a,button,input,select{ -webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:700px){
+  .catalogue-grid{grid-template-columns:minmax(0,1fr)!important;gap:18px}
+  .catalogue-cover{min-height:220px}
+  .catalogue-card-body{padding:17px!important}
+  .catalogue-card-bottom{align-items:stretch}
+  .catalogue-card-bottom .btn{width:100%}
+  .about-cards,.about-books,.about-process{grid-template-columns:1fr}
+  .social-links .btn{width:100%}
+  .page-hero{padding:36px 0}
+  .section{padding:46px 0}
+}
+@media(min-width:701px) and (max-width:980px){
+  .catalogue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .container{width:min(94%,1120px)}
+}
