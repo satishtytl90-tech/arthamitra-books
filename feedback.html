@@ -5,7 +5,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"></head><body>
 <header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">अ</span><span>ARTHAMITRA <small>BOOKS</small></span></a><button class="menu-toggle" type="button" aria-label="मेन्यू उघडा" aria-expanded="false" aria-controls="primary-navigation">☰</button><nav class="nav-links" id="primary-navigation" aria-label="मुख्य नेव्हिगेशन"><a href="index.html">मुख्यपृष्ठ</a><a href="library.html">ई-पुस्तक संग्रह</a><a href="about.html">आमच्याविषयी</a><a href="contact.html">संपर्क</a></nav><div class="language-switch" aria-label="Choose language"><strong>मराठी</strong><span>|</span><a href="en/feedback.html">English</a></div></div></div></header>
 <main><section class="page-hero"><div class="container"><span class="eyebrow">YOUR FEEDBACK MATTERS</span><h1>वाचक अभिप्राय</h1><p>तुमचे मत, सूचना आणि अनुभव आम्हाला अधिक चांगली पुस्तके तयार करण्यास मदत करतात.</p></div></section>
-<section class="section"><div class="container feedback-wrap"><form class="feedback-form" id="reader-feedback-form" action="https://formsubmit.co/ajax/arthamitra.books@yahoo.com" method="POST">
+<section class="section"><div class="container feedback-wrap"><form class="feedback-form" id="reader-feedback-form">
 <input type="hidden" name="_subject" value="नवीन अभिप्राय – Arthamitra Books"><input type="hidden" name="_template" value="table">
 <label for="fb-name">Name <span>*</span></label><input id="fb-name" type="text" name="Name" autocomplete="name" required maxlength="100" placeholder="तुमचे पूर्ण नाव">
 <label for="fb-email">Email ID <span>*</span></label><input id="fb-email" type="email" name="Email" autocomplete="email" required maxlength="150" placeholder="तुमचा ई-मेल पत्ता">
@@ -27,9 +27,9 @@
   button.disabled=true;button.textContent='पाठवत आहे...';
   status.textContent='कृपया थोडा वेळ थांबा.';
   try{
-   const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form).entries()))});
+   const response=await fetch('https://formsubmit.co/ajax/arthamitra.books@yahoo.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form).entries()))});
    const data=await response.json();
-   if(response.ok && data.success){
+   if(response.ok && (data.success===true || data.success==='true')){
     status.textContent='धन्यवाद! तुमचा अभिप्राय यशस्वीरीत्या पाठवला गेला.';
     form.reset();
    }else{
