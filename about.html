@@ -1,4 +1,115 @@
-<!doctype html><html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>आमच्याविषयी | Arthamitra Books</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"></head><body>
-<header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">अ</span><span>ARTHAMITRA <small>BOOKS</small></span></a><button class="menu-toggle" aria-label="मेन्यू उघडा">☰</button><nav class="nav-links"><a href="index.html">मुख्यपृष्ठ</a><a href="library.html">ई-पुस्तक संग्रह</a><a class="active" href="about.html">आमच्याविषयी</a><a href="contact.html">संपर्क</a></nav></div></header>
-<main><section class="page-hero"><div class="container"><span class="eyebrow">ABOUT US</span><h1>आमच्याविषयी</h1><p>ज्ञानातून स्वावलंबनाकडे — हा आमचा विचार.</p></div></section><section class="section"><div class="container prose"><h2>Arthamitra Books Publication</h2><p>Arthamitra Books हे मराठी वाचकांसाठी उपयुक्त डिजिटल पुस्तके उपलब्ध करून देण्याच्या उद्देशाने तयार केलेले प्रकाशन व्यासपीठ आहे.</p><p>ज्ञान, शिक्षण, कौशल्यविकास आणि स्वावलंबनाला प्रोत्साहन देणारे साहित्य सोप्या भाषेत वाचकांपर्यंत पोहोचवणे हे आमचे ध्येय आहे.</p><h2>आमचे ध्येय</h2><p>वाचकांना विचारपूर्वक निर्णय घेण्यासाठी, नवीन कौशल्ये आत्मसात करण्यासाठी आणि स्वतःच्या प्रगतीसाठी प्रेरणा देणारे साहित्य उपलब्ध करून देणे.</p><div class="notice">वेबसाइट प्रकाशित करण्यापूर्वी प्रकाशकाची कायदेशीर माहिती, पत्ता आणि आवश्यक व्यवसाय तपशील येथे अचूक भरा.</div></div></section></main>
-<footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-light" href="index.html"><span class="brand-mark">अ</span><span>ARTHAMITRA <small>BOOKS</small></span></a><p>ज्ञानातून स्वावलंबनाकडे.</p></div><div><strong>जलद दुवे</strong><a href="book.html">ई-बुक</a><a href="contact.html">संपर्क</a></div><div><strong>धोरणे</strong><a href="privacy.html">गोपनीयता धोरण</a><a href="terms.html">अटी व शर्ती</a><a href="refund.html">परतावा धोरण</a></div></div><div class="container copyright">© <span id="year"></span> Arthamitra Books.</div></footer><script src="assets/site.js"></script></body></html>
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>आमच्याविषयी | Arthamitra Books</title>
+<meta name="description" content="Arthamitra Books — मराठी डिजिटल पुस्तके, महिला स्वावलंबन, व्यवसाय मार्गदर्शन आणि ज्ञानातून प्रगतीचा प्रकाशन उपक्रम.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.about-intro{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+.about-panel{background:#fff;border:1px solid #ead9c7;border-radius:18px;padding:30px;box-shadow:0 8px 25px #4b1b2010}
+.about-mark{min-height:230px;border-radius:16px;background:linear-gradient(145deg,#fff6e8,#f0d8b7);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;color:#780b2c}
+.about-mark .brand-mark{width:76px;height:76px;font-size:38px;margin-bottom:16px}
+.about-mark strong{font-family:"Noto Serif Devanagari",serif;font-size:25px}
+.about-mark span:last-child{font-size:13px;margin-top:8px;color:#76512b}
+.about-section{margin-top:48px}
+.about-section .section-heading{margin-bottom:24px}
+.about-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.about-card{background:#fff;border:1px solid #ead9c7;border-radius:14px;padding:24px}
+.about-card .symbol{font-size:27px;color:#b47b25;margin-bottom:10px}
+.about-card h3{color:#780b2c;margin:5px 0 10px;font-size:19px}
+.about-card p{margin:0;color:#5e514b;font-size:14px}
+.about-books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.about-book{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid #ead9c7;border-radius:14px;padding:18px}
+.about-book img{width:92px;height:130px;object-fit:contain;background:#fffaf2;border-radius:6px;flex:none}
+.about-book h3{font-size:18px;color:#780b2c;margin:0 0 8px}
+.about-book p{font-size:13px;margin:0 0 10px}
+.about-book a{font-weight:700;color:#780b2c}
+.about-process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.about-step{padding:18px;border-radius:12px;background:#fff7eb;border:1px solid #efdfc8}
+.about-step b{display:block;color:#780b2c;margin-bottom:6px}
+.about-cta{background:#4f071f;color:white;border-radius:16px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.about-cta h2{color:white;margin:0 0 8px}
+.about-cta p{margin:0;color:#f4dfd0}
+@media(max-width:700px){
+ .about-intro,.about-books{grid-template-columns:1fr}
+ .about-cards{grid-template-columns:1fr}
+ .about-process{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .about-panel{padding:22px}
+ .about-mark{min-height:190px}
+ .about-book{align-items:flex-start}
+ .about-cta{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+ <div class="container nav-wrap">
+  <a class="brand" href="index.html"><span class="brand-mark">अ</span><span>ARTHAMITRA <small>BOOKS</small></span></a>
+  <button class="menu-toggle" aria-label="मेन्यू उघडा">☰</button>
+  <nav class="nav-links"><a href="index.html">मुख्यपृष्ठ</a><a href="library.html">ई-पुस्तक संग्रह</a><a class="active" href="about.html">आमच्याविषयी</a><a href="contact.html">संपर्क</a></nav>
+ </div>
+</header>
+<main>
+ <section class="page-hero"><div class="container"><span class="eyebrow">ABOUT ARTHAMITRA BOOKS</span><h1>आमच्याविषयी</h1><p>ज्ञानातून प्रगतीकडे — प्रत्येक वाचकाच्या स्वावलंबनाच्या प्रवासासाठी.</p></div></section>
+ <section class="section">
+  <div class="container">
+   <div class="about-intro">
+    <div class="about-panel">
+     <span class="eyebrow">OUR STORY</span>
+     <h2 style="color:#780b2c;font-family:'Noto Serif Devanagari',serif;">Arthamitra Books Publication</h2>
+     <p>Arthamitra Books हा मराठी वाचकांसाठी उपयुक्त, समजण्यास सोपा आणि व्यवहारात उपयोगी पडणारा डिजिटल मजकूर व ई-पुस्तके उपलब्ध करून देण्याचा स्वतंत्र प्रकाशन उपक्रम आहे.</p>
+     <p>दैनंदिन जीवन, कौशल्यविकास, महिला स्वावलंबन, व्यवसायाची सुरुवात आणि आर्थिक नियोजन यांसारख्या विषयांवरील माहिती वाचकांपर्यंत सोप्या मराठी भाषेत पोहोचवण्याचा आमचा प्रयत्न आहे.</p>
+     <p>आमचा विश्वास आहे की योग्य माहिती, सातत्यपूर्ण प्रयत्न आणि शिकण्याची तयारी यांमुळे प्रत्येक व्यक्ती स्वतःच्या प्रगतीसाठी नवी दिशा शोधू शकते.</p>
+    </div>
+    <div class="about-mark">
+     <span class="brand-mark">अ</span>
+     <strong>Arthamitra Books</strong>
+     <span>ज्ञानातून प्रगतीकडे!</span>
+    </div>
+   </div>
+   <section class="about-section">
+    <div class="section-heading"><span class="eyebrow">OUR PURPOSE</span><h2>आमचे ध्येय आणि दृष्टिकोन</h2><p>उपयुक्त ज्ञान अधिकाधिक मराठी वाचकांपर्यंत पोहोचवणे.</p></div>
+    <div class="about-cards">
+     <article class="about-card"><div class="symbol">✦</div><h3>सोपे आणि उपयुक्त ज्ञान</h3><p>कठीण विषय सोप्या, स्पष्ट आणि समजण्यास सोप्या मराठी भाषेत मांडण्याचा प्रयत्न.</p></article>
+     <article class="about-card"><div class="symbol">⌂</div><h3>महिला स्वावलंबन</h3><p>कौशल्ये, घरगुती व्यवसाय आणि उत्पन्नाच्या संधींबाबत व्यावहारिक माहिती उपलब्ध करणे.</p></article>
+     <article class="about-card"><div class="symbol">↗</div><h3>प्रगतीची प्रेरणा</h3><p>वाचकांना विचारपूर्वक निर्णय घेण्यासाठी आणि स्वतःच्या क्षमतेचा विकास करण्यासाठी प्रेरित करणे.</p></article>
+    </div>
+   </section>
+   <section class="about-section">
+    <div class="section-heading"><span class="eyebrow">OUR PUBLICATIONS</span><h2>आमची प्रकाशित ई-पुस्तके</h2><p>वाचा, शिका आणि आपल्या प्रगतीच्या दिशेने एक पाऊल पुढे टाका.</p></div>
+    <div class="about-books">
+     <article class="about-book"><img src="Grihini_te_Swavalambi_Cover(1).png" alt="गृहिणी ते स्वावलंबी ई-बुक कव्हर"><div><h3>गृहिणी ते स्वावलंबी</h3><p>घरबसल्या व्यवसाय, नियोजन आणि आर्थिक स्वातंत्र्याविषयी मराठी मार्गदर्शक.</p><a href="book.html">पुस्तकाची माहिती पहा →</a></div></article>
+     <article class="about-book"><img src="assets/gharbaslya-swavalamban-cover.jpg.jpg" alt="घरबसल्या स्वावलंबन ई-बुक कव्हर"><div><h3>घरबसल्या स्वावलंबन</h3><p>महिलांसाठी उत्पन्नाच्या २५ व्यावहारिक संधी, व्यवसाय नियोजन आणि कृती आराखडा.</p><a href="new-book.html">पुस्तकाची माहिती पहा →</a></div></article>
+    </div>
+   </section>
+   <section class="about-section">
+    <div class="section-heading"><span class="eyebrow">OUR APPROACH</span><h2>आमची कार्यपद्धती</h2><p>वाचकांसाठी उपयुक्त डिजिटल पुस्तक तयार करताना आम्ही या टप्प्यांवर लक्ष देतो.</p></div>
+    <div class="about-process">
+     <div class="about-step"><b>०१ · विषय निवड</b><span>वाचकांच्या गरजांशी संबंधित विषय निश्चित करणे.</span></div>
+     <div class="about-step"><b>०२ · लेखन व मांडणी</b><span>माहिती सोप्या भाषेत आणि क्रमबद्ध स्वरूपात मांडणे.</span></div>
+     <div class="about-step"><b>०३ · परीक्षण</b><span>मजकूर, रचना आणि वाचनीयता तपासण्याचा प्रयत्न.</span></div>
+     <div class="about-step"><b>०४ · डिजिटल प्रकाशन</b><span>ई-पुस्तक वाचकांसाठी ऑनलाइन उपलब्ध करून देणे.</span></div>
+    </div>
+   </section>
+   <section class="about-section">
+    <div class="about-cta"><div><h2>आमच्याशी संपर्क साधा</h2><p>पुस्तकांविषयी प्रश्न, सूचना किंवा अभिप्राय असल्यास आम्हाला कळवा.</p></div><a class="btn btn-gold" href="contact.html">संपर्क करा →</a></div>
+   </section>
+  </div>
+ </section>
+</main>
+<footer class="site-footer">
+ <div class="container footer-grid">
+  <div><a class="brand brand-light" href="index.html"><span class="brand-mark">अ</span><span>ARTHAMITRA <small>BOOKS</small></span></a><p>ज्ञानातून स्वावलंबनाकडे.</p></div>
+  <div><strong>जलद दुवे</strong><a href="index.html">मुख्यपृष्ठ</a><a href="library.html">ई-पुस्तक संग्रह</a><a href="contact.html">संपर्क</a></div>
+  <div><strong>धोरणे</strong><a href="privacy.html">गोपनीयता धोरण</a><a href="terms.html">अटी व शर्ती</a><a href="refund.html">परतावा धोरण</a></div>
+ </div>
+ <div class="container copyright">© <span id="year">2026</span> Arthamitra Books.</div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
