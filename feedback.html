@@ -22,16 +22,31 @@
   if (!form) return;
   var status = document.getElementById("feedback-form-status");
   var button = document.getElementById("feedback-submit");
-  form.addEventListener("submit", function (event) {
+  function validateAndSend(event) {
     if (!form.checkValidity()) {
-      event.preventDefault();
+      if (event) event.preventDefault();
       form.reportValidity();
       status.textContent = "कृपया (*) असलेली सर्व आवश्यक माहिती योग्यरीत्या भरा.";
+      return false;
+    }
+    status.textContent = "तुमचा अभिप्राय पाठवला जात आहे. कृपया थांबा...";
+    button.disabled = true;
+    button.textContent = "पाठवत आहे...";
+    return true;
+  }
+  form.addEventListener("submit", function (event) {
+    if (!validateAndSend(event)) return;
+  });
+  button.addEventListener("click", function (event) {
+    if (!form.checkValidity()) {
+      event.preventDefault();
+      validateAndSend(event);
       return;
     }
     status.textContent = "तुमचा अभिप्राय पाठवला जात आहे. कृपया थांबा...";
     button.disabled = true;
     button.textContent = "पाठवत आहे...";
+    form.submit();
   });
 })();
 </script><script src="assets/site.js"></script></body></html>
