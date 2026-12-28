@@ -29,7 +29,7 @@
     if(!response.ok||!(data.success===true||data.success==='true'))throw new Error(data.message||'FormSubmit ने विनंती स्वीकारली नाही.');
     return data;
    });
-   const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('25 सेकंदांत FormSubmit कडून प्रतिसाद मिळाला नाही. नेटवर्क किंवा सेवा तपासावी.')),25000)});
+   const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('10 सेकंदांत FormSubmit कडून प्रतिसाद मिळाला नाही. नेटवर्क किंवा सेवा तपासावी.')),10000)});
    await Promise.race([request,timeout]);
    status.textContent='धन्यवाद! तुमचा अभिप्राय स्वीकारला गेला. ई-मेल सक्रिय नसेल तर Activation ई-मेल तपासा.';form.reset();
   }catch(err){status.textContent='सबमिशन अयशस्वी: '+err.message;}
