@@ -895,3 +895,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .about-book{align-items:flex-start}
  .about-cta{flex-direction:column;align-items:flex-start}
 }
+
+/* Reader feedback form */
+.feedback-wrap{max-width:760px;margin:0 auto}
+.feedback-form{display:grid;gap:10px;background:#fffdf9;border:1px solid #ead9c7;border-radius:18px;padding:clamp(18px,4vw,34px);box-shadow:0 12px 34px rgba(45,32,34,.06)}
+.feedback-form>label{font-weight:700;color:#3b292d;margin-top:8px}
+.feedback-form>label span{color:#a12648}
+.feedback-form input:not([type=checkbox]),.feedback-form select,.feedback-form textarea{width:100%;min-height:46px;padding:12px 14px;border:1px solid #d9c8ba;border-radius:10px;background:#fff;color:#2d2022;font:inherit}
+.feedback-form textarea{resize:vertical}
+.feedback-form input:focus,.feedback-form select:focus,.feedback-form textarea:focus{outline:2px solid #d99b35;outline-offset:2px}
+.feedback-consent{display:flex;align-items:flex-start;gap:10px;font-size:.9rem;font-weight:400!important;line-height:1.6;margin:12px 0}
+.feedback-consent input{margin-top:5px;accent-color:#780b2c}
+.feedback-form button{justify-self:start;cursor:pointer}
+@media(max-width:600px){.feedback-form button{width:100%}}
