@@ -858,3 +858,40 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .catalogue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .container{width:min(94%,1120px)}
 }
+
+
+/* About page components in the shared stylesheet */
+.about-intro{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+.about-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:var(--shadow-card)}
+.about-mark{min-height:230px;border-radius:16px;background:linear-gradient(145deg,#fff6e8,#f0d8b7);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;color:var(--maroon)}
+.about-mark .brand-mark{width:76px;height:76px;font-size:38px;margin-bottom:16px}
+.about-mark strong{font-family:"Noto Serif Devanagari",serif;font-size:25px}
+.about-mark span:last-child{font-size:13px;margin-top:8px;color:#76512b}
+.about-section{margin-top:48px}
+.about-section .section-heading{margin-bottom:24px}
+.about-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.about-card{padding:24px}
+.about-card .symbol{font-size:27px;color:#b47b25;margin-bottom:10px}
+.about-card h3{color:var(--maroon);margin:5px 0 10px;font-size:19px}
+.about-card p{margin:0;color:#5e514b;font-size:14px}
+.about-books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.about-book{display:flex;align-items:center;gap:18px;padding:18px}
+.about-book img{width:92px;height:130px;object-fit:contain;background:#fffaf2;border-radius:6px;flex:none}
+.about-book h3{font-size:18px;color:var(--maroon);margin:0 0 8px}
+.about-book p{font-size:13px;margin:0 0 10px}
+.about-book a{font-weight:700;color:var(--maroon)}
+.about-process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.about-step{padding:18px;border-radius:12px;background:#fff7eb;border:1px solid #efdfc8}
+.about-step b{display:block;color:var(--maroon);margin-bottom:6px}
+.about-cta{background:var(--maroon-deep);color:white;border-radius:16px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.about-cta h2{color:white;margin:0 0 8px}
+.about-cta p{margin:0;color:#f4dfd0}
+@media(max-width:700px){
+ .about-intro,.about-books{grid-template-columns:1fr}
+ .about-cards{grid-template-columns:1fr}
+ .about-process{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .about-panel{padding:22px}
+ .about-mark{min-height:190px}
+ .about-book{align-items:flex-start}
+ .about-cta{flex-direction:column;align-items:flex-start}
+}
