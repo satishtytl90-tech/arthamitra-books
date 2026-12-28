@@ -20,7 +20,7 @@
     if(!response.ok||!(data.success===true||data.success==='true'))throw new Error(data.message||'FormSubmit did not accept the request.');
     return data;
    });
-   const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('No response from FormSubmit within 25 seconds. Check network or service availability.')),25000)});
+   const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('No response from FormSubmit within 10 seconds. Check network or service availability.')),10000)});
    await Promise.race([request,timeout]);
    status.textContent='Thank you! Your feedback was accepted. If email activation is pending, check your inbox.';form.reset();
   }catch(err){status.textContent='Submission failed: '+err.message;}
