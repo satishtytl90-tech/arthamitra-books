@@ -5,8 +5,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"></head><body>
 <header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">अ</span><span>ARTHAMITRA <small>BOOKS</small></span></a><button class="menu-toggle" type="button" aria-label="मेन्यू उघडा" aria-expanded="false" aria-controls="primary-navigation">☰</button><nav class="nav-links" id="primary-navigation" aria-label="मुख्य नेव्हिगेशन"><a href="index.html">मुख्यपृष्ठ</a><a href="library.html">ई-पुस्तक संग्रह</a><a href="about.html">आमच्याविषयी</a><a href="contact.html">संपर्क</a></nav><div class="language-switch" aria-label="Choose language"><strong>मराठी</strong><span>|</span><a href="en/feedback.html">English</a></div></div></div></header>
 <main><section class="page-hero"><div class="container"><span class="eyebrow">YOUR FEEDBACK MATTERS</span><h1>वाचक अभिप्राय</h1><p>तुमचे मत, सूचना आणि अनुभव आम्हाला अधिक चांगली पुस्तके तयार करण्यास मदत करतात.</p></div></section>
-<section class="section"><div class="container feedback-wrap"><form class="feedback-form" id="reader-feedback-form" action="https://formsubmit.co/arthamitra.books@yahoo.com" method="POST" target="_blank">
-<input type="hidden" name="_subject" value="नवीन अभिप्राय – Arthamitra Books"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="true">
+<section class="section"><div class="container feedback-wrap"><form class="feedback-form" id="reader-feedback-form" action="https://formsubmit.co/ajax/arthamitra.books@yahoo.com" method="POST">
+<input type="hidden" name="_subject" value="नवीन अभिप्राय – Arthamitra Books"><input type="hidden" name="_template" value="table">
 <label for="fb-name">Name <span>*</span></label><input id="fb-name" type="text" name="Name" autocomplete="name" required maxlength="100" placeholder="तुमचे पूर्ण नाव">
 <label for="fb-email">Email ID <span>*</span></label><input id="fb-email" type="email" name="Email" autocomplete="email" required maxlength="150" placeholder="तुमचा ई-मेल पत्ता">
 <label for="fb-mobile">Mobile Number <span>*</span></label><input id="fb-mobile" type="tel" name="Mobile Number" autocomplete="tel" inputmode="tel" pattern="[0-9+() -]{10,18}" required placeholder="तुमचा मोबाईल नंबर">
@@ -15,5 +15,30 @@
 <label for="fb-rating">Ratings <span>*</span></label><select id="fb-rating" name="Rating" required><option value="">रेटिंग निवडा</option><option value="5/5 - उत्कृष्ट">⭐⭐⭐⭐⭐ – उत्कृष्ट (5/5)</option><option value="4/5 - खूप छान">⭐⭐⭐⭐ – खूप छान (4/5)</option><option value="3/5 - चांगले">⭐⭐⭐ – चांगले (3/5)</option><option value="2/5 - सुधारणा आवश्यक">⭐⭐ – सुधारणा आवश्यक (2/5)</option><option value="1/5 - समाधानकारक नाही">⭐ – समाधानकारक नाही (1/5)</option></select>
 <label for="fb-message">अभिप्राय / सूचना <span>*</span></label><textarea id="fb-message" name="अभिप्राय" rows="5" required maxlength="3000" placeholder="तुमचा अनुभव आणि सूचना येथे लिहा..."></textarea>
 <label class="feedback-consent"><input type="checkbox" name="Privacy Consent" value="I agree" required><span>मी दिलेली माहिती अभिप्रायावर उत्तर देण्यासाठी ई-मेल सेवेद्वारे प्रक्रिया केली जाऊ शकते, यास संमती देतो/देते. <a href="privacy.html">गोपनीयता धोरण</a> वाचले आहे.</span></label>
-<p id="feedback-form-status" class="tiny muted" role="status" aria-live="polite"></p><button class="btn btn-primary" id="feedback-submit" type="submit">अभिप्राय पाठवा</button><p class="tiny muted">पहिल्या वापरावेळी ई-मेल सेवा सक्रिय करण्यासाठी verification आवश्यक असू शकते.</p></form></div></section></main>
+<p id="feedback-form-status" class="tiny muted" role="status" aria-live="polite"></p><button class="btn btn-primary" id="feedback-submit" type="submit">अभिप्राय पाठवा</button><p class="tiny muted">पहिल्या वापरावेळी ई-मेल सेवा सक्रिय करण्यासाठी verification आवश्यक असू शकते.</p></form><script>
+(function(){
+ const form=document.getElementById('reader-feedback-form');
+ if(!form)return;
+ const button=document.getElementById('feedback-submit');
+ const status=document.getElementById('feedback-form-status');
+ form.addEventListener('submit',async function(event){
+  event.preventDefault();
+  if(!form.reportValidity())return;
+  button.disabled=true;button.textContent='पाठवत आहे...';
+  status.textContent='कृपया थोडा वेळ थांबा.';
+  try{
+   const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form).entries()))});
+   const data=await response.json();
+   if(response.ok && data.success){
+    status.textContent='धन्यवाद! तुमचा अभिप्राय यशस्वीरीत्या पाठवला गेला.';
+    form.reset();
+   }else{
+    status.textContent=(data.message||'अभिप्राय पाठवता आला नाही. कृपया पुन्हा प्रयत्न करा.')+' (FormSubmit)';
+   }
+  }catch(error){
+   status.textContent='कनेक्शनमध्ये अडचण आली. इंटरनेट तपासून पुन्हा प्रयत्न करा.';
+  }finally{button.disabled=false;button.textContent='अभिप्राय पाठवा';}
+ });
+})();
+</script></div></section></main>
 <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-light" href="index.html"><span class="brand-mark">अ</span><span>ARTHAMITRA <small>BOOKS</small></span></a><p>ज्ञानातून स्वावलंबनाकडे.</p></div><div><strong>जलद दुवे</strong><a href="index.html">मुख्यपृष्ठ</a><a href="library.html">ई-पुस्तक संग्रह</a><a href="contact.html">संपर्क</a><a href="feedback.html">अभिप्राय द्या</a></div><div><strong>धोरणे</strong><a href="privacy.html">गोपनीयता धोरण</a><a href="terms.html">अटी व शर्ती</a><a href="refund.html">परतावा धोरण</a></div></div><div class="container copyright">© <span id="year"></span> Arthamitra Books. सर्व हक्क राखीव.</div></footer><script src="assets/site.js"></script></body></html>
