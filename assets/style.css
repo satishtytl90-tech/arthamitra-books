@@ -759,3 +759,11 @@ img { max-width: 100%; }
   .catalogue-tools select { flex: 1 1 42%; }
   .catalogue-cover img { max-width: min(100%, 210px) !important; max-height: 300px; }
 }
+
+
+/* Accessibility, focus visibility and reduced-motion support */
+:focus-visible{outline:3px solid #d99b35;outline-offset:3px;border-radius:4px}
+a,button,input,select{touch-action:manipulation}
+button:disabled,.btn[aria-disabled="true"]{cursor:not-allowed;opacity:.72}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:700px){.container{width:min(100% - 28px,1120px)}.purchase-line{gap:10px}.purchase-line .btn{width:100%;text-align:center}}
