@@ -908,3 +908,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .feedback-consent input{margin-top:5px;accent-color:#780b2c}
 .feedback-form button{justify-self:start;cursor:pointer}
 @media(max-width:600px){.feedback-form button{width:100%}}
+
+
+/* Language selector */
+.language-switch{display:flex;align-items:center;gap:7px;margin-left:12px;white-space:nowrap;font-size:12px;font-weight:700;color:var(--muted,#78676a)}
+.language-switch button{border:0;background:transparent;padding:6px 2px;color:var(--maroon,#780b2c);font:inherit;cursor:pointer}
+.language-switch button:hover,.language-switch button:focus-visible{text-decoration:underline}
+#google_translate_element{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.goog-te-banner-frame,.skiptranslate iframe{display:none!important}
+body{top:0!important}
+@media(max-width:700px){.nav-wrap{flex-wrap:wrap}.language-switch{margin:0 0 8px auto}}
