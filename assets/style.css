@@ -1077,3 +1077,6 @@ h1,h2,h3{letter-spacing:-.015em}
 @media(prefers-reduced-motion:reduce){
  .cover-panel img{transition:none}
 }
+
+/* Hero artwork: remove the decorative card/background panel */
+.hero-art{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
