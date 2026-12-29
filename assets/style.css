@@ -220,7 +220,7 @@ p {
   min-height: 370px;
   display: grid;
   place-items: center;
-  background: #f5e3c9;
+  background: transparent;
   border-radius: 24px;
   overflow: hidden;
 }
