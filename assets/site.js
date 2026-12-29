@@ -35,8 +35,33 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Gentle scroll-reveal animations
+  const revealItems = document.querySelectorAll(
+    ".hero-copy, .hero-art, .trust-grid > div, .section-heading, .featured-book, .feature-card, .cta-inner, .about-card, .about-book, .about-step, .contact-card, .policy-card, .catalogue-card"
+  );
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  revealItems.forEach(function (item, index) {
+    item.classList.add("js-reveal");
+    item.style.setProperty("--am-delay", (index % 3) * 90 + "ms");
+  });
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealItems.forEach(function (item) { item.classList.add("is-visible"); });
+  } else {
+    const observer = new IntersectionObserver(function (entries, currentObserver) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+
+    revealItems.forEach(function (item) { observer.observe(item); });
+  }
+
   // Footer year
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 });
-
