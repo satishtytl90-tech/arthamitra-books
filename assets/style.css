@@ -918,3 +918,43 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .goog-te-banner-frame,.skiptranslate iframe{display:none!important}
 body{top:0!important}
 @media(max-width:700px){.nav-wrap{flex-wrap:wrap}.language-switch{margin:0 0 8px auto}}
+
+
+/* ARTHAMITRA MOTION — lightweight, mobile-friendly entrance effects */
+@keyframes amFadeUp {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes amBookFloat {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-12px) rotate(1deg); }
+}
+@keyframes amSoftGlow {
+  0%, 100% { filter: drop-shadow(0 12px 16px rgba(77, 25, 38, .10)); }
+  50% { filter: drop-shadow(0 20px 22px rgba(77, 25, 38, .18)); }
+}
+.js-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--am-delay, 0ms);
+}
+.js-reveal.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
+.hero-copy.is-visible { animation: amFadeUp .8s both; }
+.hero-art img {
+  animation: amBookFloat 5s ease-in-out infinite, amSoftGlow 5s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+.brand-mark { transition: transform .35s ease, box-shadow .35s ease; }
+.brand:hover .brand-mark { transform: rotate(-8deg) scale(1.06); box-shadow: 0 5px 16px rgba(120,11,44,.2); }
+.btn { transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease; }
+.btn:hover { transform: translateY(-3px); box-shadow: 0 9px 20px rgba(49,7,25,.16); }
+.feature-card { transition: transform .3s ease, box-shadow .3s ease; }
+.feature-card:hover { transform: translateY(-7px); box-shadow: 0 14px 28px rgba(75,27,32,.12); }
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal { opacity: 1; transform: none; transition: none; }
+  .hero-copy.is-visible { animation: none; }
+  .hero-art img { animation: none; }
+  .brand-mark, .btn, .feature-card { transition: none; }
+}
