@@ -958,3 +958,19 @@ body{top:0!important}
   .hero-art img { animation: none; }
   .brand-mark, .btn, .feature-card { transition: none; }
 }
+
+
+/* Homepage social follow bar and moving announcement strip */
+.am-social-follow{background:#fff8ed;border-bottom:1px solid #ead9c7;padding:12px 0}
+.am-social-inner{display:flex;align-items:center;justify-content:center;gap:12px 22px;flex-wrap:wrap;text-align:center}
+.am-social-inner p{margin:0;color:#4a2730;font-size:14px;font-weight:700}
+.am-social-actions{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.am-social-actions a{display:inline-flex;align-items:center;justify-content:center;padding:7px 13px;border-radius:999px;background:#780b2c;color:#fff;text-decoration:none;font-size:12px;font-weight:700;transition:transform .2s ease,background .2s ease}
+.am-social-actions a:hover{background:#a21a43;transform:translateY(-2px)}
+.am-marquee{overflow:hidden;background:#780b2c;color:#fff;white-space:nowrap;padding:9px 0}
+.am-marquee-track{display:flex;width:max-content;animation:amMarqueeRight 22s linear infinite}
+.am-marquee-track span{display:block;padding-left:32px;font-size:13px;font-weight:700;letter-spacing:.2px}
+@keyframes amMarqueeRight{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
+.am-marquee:hover .am-marquee-track{animation-play-state:paused}
+@media(max-width:600px){.am-social-inner{gap:9px}.am-social-inner p{font-size:12px}.am-social-actions{width:100%}.am-social-actions a{flex:1 1 auto}.am-marquee-track{animation-duration:25s}}
+@media(prefers-reduced-motion:reduce){.am-marquee-track{animation:none;transform:none}.am-social-actions a{transition:none}}
