@@ -1109,3 +1109,12 @@ h1,h2,h3{letter-spacing:-.015em}
     align-self:flex-end;
   }
 }
+
+
+/* Desktop: keep language selector at the far-right end of the header */
+@media(min-width:701px){
+  .nav-wrap{justify-content:flex-start}
+  .nav-links{order:2;margin-left:auto}
+  .header-actions{order:3;margin-left:18px}
+  .language-switch{margin:0;white-space:nowrap}
+}
