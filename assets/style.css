@@ -1091,3 +1091,21 @@ h1,h2,h3{letter-spacing:-.015em}
   .menu-toggle{order:1;display:block;margin:0;padding:7px 12px;line-height:1.2}
   .nav-links{order:2}
 }
+
+
+/* Align the language selector and menu to the extreme right on mobile */
+@media(max-width:700px){
+  .header-actions{
+    align-items:flex-end;
+    margin-left:auto;
+    margin-right:0;
+  }
+  .language-switch{
+    justify-content:flex-end;
+    text-align:right;
+    width:100%;
+  }
+  .menu-toggle{
+    align-self:flex-end;
+  }
+}
