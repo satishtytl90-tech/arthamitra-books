@@ -44,7 +44,7 @@
 <body>
 <header class="site-header"><div class="container nav-wrap">
 <a class="brand" href="index.html"><span class="brand-mark">अ</span><span>ARTHAMITRA <small>BOOKS</small></span></a>
-<div class="header-actions"><div class="language-switch" aria-label="Choose language"><a href="blogs.html"><strong>मराठी</strong></a><span>|</span><a href="en/blogs.html">English</a></div><button class="menu-toggle" type="button" aria-label="मेन्यू उघडा" aria-expanded="false" aria-controls="primary-navigation">☰</button></div>
+<div class="header-actions"><div class="language-switch" aria-label="Choose language"><a href="blogs.html"><strong>मराठी</strong></a><span>|</span><a href="#english" id="headerEnglish">English</a></div><button class="menu-toggle" type="button" aria-label="मेन्यू उघडा" aria-expanded="false" aria-controls="primary-navigation">☰</button></div>
 <nav class="nav-links" id="primary-navigation" aria-label="मुख्य नेव्हिगेशन"><a href="index.html">मुख्यपृष्ठ</a><a href="library.html">ई-पुस्तक संग्रह</a><a class="active" href="blogs.html">ब्लॉग्स</a><a href="about.html">आमच्याविषयी</a><a href="contact.html">संपर्क</a></nav>
 </div></header>
 <main>
@@ -69,7 +69,7 @@
 const mr=document.getElementById('mrBtn'),en=document.getElementById('enBtn'),search=document.getElementById('blogSearch'),cards=[...document.querySelectorAll('.blog-card')];
 function language(code){const english=code==='en';mr.setAttribute('aria-pressed',String(!english));en.setAttribute('aria-pressed',String(english));document.documentElement.lang=english?'en':'mr';document.getElementById('pageTitle').textContent=english?'Read. Learn. Grow.':'वाचा. शिका. पुढे चला.';document.getElementById('pageDesc').textContent=english?'Practical ideas on women’s empowerment, business, financial literacy and education.':'महिला सक्षमीकरण, व्यवसाय, आर्थिक साक्षरता आणि शिक्षण याविषयी उपयुक्त माहिती, सोप्या भाषेत.';document.getElementById('blogNote').textContent=english?'Note: This page currently introduces planned blog topics. Individual article links can be added as full posts are published.':'टीप: या पेजवर ब्लॉग विषयांची सुरुवातीची यादी दिली आहे. संपूर्ण लेख प्रकाशित झाल्यावर प्रत्येक विषयाला स्वतंत्र लेखाचा दुवा जोडता येईल.';document.getElementById('footTag').textContent=english?'Knowledge for progress.':'ज्ञानातून स्वावलंबनाकडे.';document.getElementById('quickTitle').textContent=english?'Quick Links':'जलद दुवे';document.getElementById('policyTitle').textContent=english?'Policies':'धोरणे';document.querySelectorAll('[data-mr]').forEach(el=>el.textContent=el.dataset[english?'en':'mr']);search.placeholder=english?'Search blogs…':'ब्लॉग शोधा / Search blogs…';}
 function filter(){const q=search.value.trim().toLowerCase();let visible=0;cards.forEach(card=>{const match=(card.innerText+' '+card.dataset.search).toLowerCase().includes(q);card.hidden=!match;if(match)visible++;});document.getElementById('blogEmpty').style.display=visible?'none':'block';}
-mr.addEventListener('click',()=>language('mr'));en.addEventListener('click',()=>language('en'));search.addEventListener('input',filter);
+mr.addEventListener('click',()=>language('mr'));en.addEventListener('click',()=>language('en'));document.getElementById('headerEnglish').addEventListener('click',e=>{e.preventDefault();language('en');});search.addEventListener('input',filter);
 })();
 </script>
 </body></html>
