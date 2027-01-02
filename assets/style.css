@@ -1144,3 +1144,17 @@ img{max-width:100%;}
     white-space:nowrap!important;
   }
 }
+
+
+/* Consistent eBook action layout across Marathi and English pages */
+.button-row{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.button-row .btn{text-align:center}
+.ebook-more-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:12px;text-align:center}
+.purchase-line .button-row{flex:1 1 auto}
+@media(max-width:700px){
+  .purchase-line{align-items:stretch!important;flex-direction:column!important;gap:12px}
+  .purchase-line>.btn,.purchase-line .button-row,.purchase-line .button-row .btn{width:100%}
+  .purchase-line .button-row{flex-direction:column;align-items:stretch}
+  .purchase-line .button-row .btn{flex:1 1 auto}
+  .ebook-more-link{display:flex;width:100%;box-sizing:border-box}
+}
