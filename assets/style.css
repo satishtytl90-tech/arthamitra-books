@@ -1118,3 +1118,11 @@ h1,h2,h3{letter-spacing:-.015em}
   .header-actions{order:3;margin-left:18px}
   .language-switch{margin:0;white-space:nowrap}
 }
+
+
+/* 2027 performance and mobile accessibility refinements */
+.am-social-actions a,.language-switch a,.language-switch button,.menu-toggle{min-height:44px;min-width:44px;}
+.am-social-actions a{padding:10px 16px;}
+.blog-read{min-height:44px;display:inline-flex;align-items:center;padding:8px 4px;}
+img{max-width:100%;}
+@media(prefers-reduced-motion:reduce){.am-marquee-track,.hero-art img{animation:none!important;transform:none!important;}}
