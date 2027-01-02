@@ -940,12 +940,8 @@ body{top:0!important}
   transition-delay: var(--am-delay, 0ms);
 }
 .js-reveal.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
-.hero-copy.is-visible { animation: amFadeUp .8s both; }
-.hero-art img {
-  animation: amBookFloat 5s ease-in-out infinite, amSoftGlow 5s ease-in-out infinite;
-  transform-origin: center;
-  will-change: transform;
-}
+.hero-copy.is-visible { animation: none; }
+.hero-art img { animation: none; transform: none; filter: drop-shadow(0 12px 16px rgba(77,25,38,.10)); }
 .brand-mark { transition: transform .35s ease, box-shadow .35s ease; }
 .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.06); box-shadow: 0 5px 16px rgba(120,11,44,.2); }
 .btn { transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease; }
@@ -968,11 +964,11 @@ body{top:0!important}
 .am-social-actions a{display:inline-flex;align-items:center;justify-content:center;padding:7px 13px;border-radius:999px;background:#780b2c;color:#fff;text-decoration:none;font-size:12px;font-weight:700;transition:transform .2s ease,background .2s ease}
 .am-social-actions a:hover{background:#a21a43;transform:translateY(-2px)}
 .am-marquee{overflow:hidden;background:#780b2c;color:#fff;white-space:nowrap;padding:9px 0}
-.am-marquee-track{display:flex;width:max-content;animation:amMarqueeRight 22s linear infinite}
+.am-marquee-track{display:flex;width:max-content;animation:none}
 .am-marquee-track span{display:block;padding-left:32px;font-size:13px;font-weight:700;letter-spacing:.2px}
 @keyframes amMarqueeRight{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
 .am-marquee:hover .am-marquee-track{animation-play-state:paused}
-@media(max-width:600px){.am-social-inner{gap:9px}.am-social-inner p{font-size:12px}.am-social-actions{width:100%}.am-social-actions a{flex:1 1 auto}.am-marquee-track{animation-duration:25s}}
+@media(max-width:600px){.am-social-inner{gap:9px}.am-social-inner p{font-size:12px}.am-social-actions{width:100%}.am-social-actions a{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){.am-marquee-track{animation:none;transform:none}.am-social-actions a{transition:none}}
 
 
