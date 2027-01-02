@@ -1158,3 +1158,17 @@ img{max-width:100%;}
   .purchase-line .button-row .btn{flex:1 1 auto}
   .ebook-more-link{display:flex;width:100%;box-sizing:border-box}
 }
+
+
+/* Responsive eBook comparison cards */
+.comparison-section{padding:24px;margin-top:28px;border-radius:16px}
+.comparison-section>h2{margin:0 0 18px}
+.comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.comparison-card{min-width:0;padding:18px;border:1px solid rgba(95,65,38,.16);border-radius:14px;background:rgba(255,255,255,.72)}
+.comparison-card h3{margin:0 0 12px;font-size:1.05rem;line-height:1.45}
+.comparison-card dl{margin:0}
+.comparison-row{display:grid;grid-template-columns:minmax(92px,.75fr) minmax(0,1.25fr);gap:12px;padding:11px 0;border-top:1px solid rgba(95,65,38,.12);align-items:start}
+.comparison-row dt{font-weight:700;color:var(--text,#4b3028)}
+.comparison-row dd{margin:0;min-width:0;overflow-wrap:anywhere;line-height:1.55}
+.comparison-row a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){.comparison-section{padding:18px 14px}.comparison-grid{grid-template-columns:minmax(0,1fr);gap:12px}.comparison-card{padding:15px}.comparison-row{grid-template-columns:minmax(86px,.7fr) minmax(0,1.3fr);gap:10px}}
