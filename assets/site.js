@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Gentle scroll-reveal animations
   const revealItems = document.querySelectorAll(
-    ".hero-copy, .hero-art, .trust-grid > div, .section-heading, .featured-book, .feature-card, .cta-inner, .about-card, .about-book, .about-step, .contact-card, .policy-card, .catalogue-card"
+    ".trust-grid > div, .section-heading, .featured-book, .feature-card, .cta-inner, .about-card, .about-book, .about-step, .contact-card, .policy-card, .catalogue-card"
   );
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
