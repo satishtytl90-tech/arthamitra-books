@@ -1122,3 +1122,25 @@ h1,h2,h3{letter-spacing:-.015em}
 .blog-read{min-height:44px;display:inline-flex;align-items:center;padding:8px 4px;}
 img{max-width:100%;}
 @media(prefers-reduced-motion:reduce){.am-marquee-track,.hero-art img{animation:none!important;transform:none!important;}}
+
+
+/* Keep Marathi and English language links on one horizontal line on mobile */
+@media(max-width:700px){
+  .header-actions .language-switch{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    width:auto!important;
+    white-space:nowrap!important;
+    gap:7px!important;
+  }
+  .header-actions .language-switch strong,
+  .header-actions .language-switch span,
+  .header-actions .language-switch a{
+    display:inline!important;
+    flex:0 0 auto!important;
+    white-space:nowrap!important;
+  }
+}
