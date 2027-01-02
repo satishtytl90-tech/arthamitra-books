@@ -1172,3 +1172,10 @@ img{max-width:100%;}
 .comparison-row dd{margin:0;min-width:0;overflow-wrap:anywhere;line-height:1.55}
 .comparison-row a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){.comparison-section{padding:18px 14px}.comparison-grid{grid-template-columns:minmax(0,1fr);gap:12px}.comparison-card{padding:15px}.comparison-row{grid-template-columns:minmax(86px,.7fr) minmax(0,1.3fr);gap:10px}}
+
+
+/* Global language switch: keep Marathi and English on one line at all times */
+.language-switch,.header-actions .language-switch,.nav-wrap .language-switch{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:7px!important;width:max-content!important;max-width:none!important;white-space:nowrap!important;writing-mode:horizontal-tb!important}
+.language-switch a,.language-switch strong,.language-switch span,.language-switch button{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;white-space:nowrap!important;writing-mode:horizontal-tb!important}
+.language-switch a:active,.language-switch a:focus,.language-switch a:focus-visible,.language-switch button:active,.language-switch button:focus,.language-switch button:focus-visible{white-space:nowrap!important;flex-wrap:nowrap!important}
+@media(max-width:700px){.header-actions{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:10px!important}.header-actions .language-switch{margin:0!important}}
